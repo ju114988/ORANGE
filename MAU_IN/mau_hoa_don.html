@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Hóa đơn {{INVOICE_CODE}}</title>
+  <style>
+    body { color: #111827; font-family: Arial, sans-serif; line-height: 1.5; margin: 36px; }
+    h1 { font-size: 24px; margin-bottom: 4px; text-align: center; text-transform: uppercase; }
+    .sub { color: #4b5563; text-align: center; }
+    .meta { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; margin: 22px 0; }
+    .box { border: 1px solid #d1d5db; border-radius: 6px; padding: 12px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #d1d5db; padding: 10px; text-align: left; }
+    th { background: #f3f4f6; }
+    .total td { font-size: 18px; font-weight: 700; }
+    .right { text-align: right; }
+    @media print { body { margin: 18mm; } button { display: none; } }
+  </style>
+</head>
+<body>
+  <h1>Hóa đơn tiền thuê phòng</h1>
+  <p class="sub">Mã hóa đơn: <strong>{{INVOICE_CODE}}</strong> · Ngày in: {{PRINT_DATE}}</p>
+  <div class="meta">
+    <div class="box"><strong>Thông tin thuê</strong><br>Hợp đồng: {{CONTRACT_CODE}}<br>Phòng: {{ROOM_CODE}}<br>Người thuê: {{TENANT_NAME}}</div>
+    <div class="box"><strong>Thanh toán</strong><br>Kỳ hóa đơn: {{PERIOD}}<br>Trạng thái: {{STATUS}}<br>Ngày thanh toán: {{PAYMENT_DATE}}</div>
+  </div>
+  <table>
+    <thead><tr><th>Nội dung</th><th class="right">Số tiền</th></tr></thead>
+    <tbody>
+      <tr><td>Tiền thuê phòng</td><td class="right">{{RENT_AMOUNT}}</td></tr>
+      <tr><td>Điện, nước, dịch vụ và phát sinh</td><td class="right">{{UTILITY_AMOUNT}}</td></tr>
+      <tr class="total"><td>Tổng phải thu</td><td class="right">{{TOTAL_AMOUNT}}</td></tr>
+    </tbody>
+  </table>
+  <p>Người lập phiếu: {{MANAGER_NAME}}</p>
+</body>
+</html>

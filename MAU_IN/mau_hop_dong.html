@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Hợp đồng {{CONTRACT_CODE}}</title>
+  <style>
+    body { color: #111827; font-family: Arial, sans-serif; line-height: 1.55; margin: 36px; }
+    h1, h2 { text-align: center; text-transform: uppercase; }
+    h1 { font-size: 22px; margin-bottom: 4px; }
+    h2 { font-size: 16px; margin-top: 0; }
+    .meta, .signatures { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; margin-top: 24px; }
+    .box { border: 1px solid #d1d5db; border-radius: 6px; padding: 12px; }
+    table { border-collapse: collapse; margin: 16px 0; width: 100%; }
+    th, td { border: 1px solid #d1d5db; padding: 9px; text-align: left; }
+    th { background: #f3f4f6; width: 32%; }
+    .sign { height: 90px; text-align: center; vertical-align: top; }
+    @media print { body { margin: 18mm; } button { display: none; } }
+  </style>
+</head>
+<body>
+  <h1>Cộng hòa xã hội chủ nghĩa Việt Nam</h1>
+  <h2>Độc lập - Tự do - Hạnh phúc</h2>
+  <h1>Hợp đồng thuê phòng trọ</h1>
+  <p style="text-align:center">Số: <strong>{{CONTRACT_CODE}}</strong> · Ngày in: {{PRINT_DATE}}</p>
+  <div class="meta">
+    <div class="box"><strong>Bên cho thuê</strong><br>Đại diện: {{OWNER_NAME}}<br>Nhân viên phụ trách: {{MANAGER_NAME}}</div>
+    <div class="box"><strong>Bên thuê</strong><br>Người thuê: {{TENANT_NAME}}<br>Số điện thoại: {{TENANT_PHONE}}</div>
+  </div>
+  <table>
+    <tr><th>Phòng thuê</th><td>{{ROOM_CODE}}</td></tr>
+    <tr><th>Diện tích</th><td>{{ROOM_AREA}}</td></tr>
+    <tr><th>Tiện nghi</th><td>{{ROOM_AMENITIES}}</td></tr>
+    <tr><th>Thời hạn</th><td>{{TERM}}</td></tr>
+    <tr><th>Ngày bắt đầu</th><td>{{START_DATE}}</td></tr>
+    <tr><th>Ngày kết thúc</th><td>{{END_DATE}}</td></tr>
+    <tr><th>Giá thuê</th><td>{{RENT_PRICE}}</td></tr>
+    <tr><th>Tiền cọc</th><td>{{DEPOSIT}}</td></tr>
+    <tr><th>Đơn giá điện</th><td>{{ELECTRIC_PRICE}}</td></tr>
+    <tr><th>Đơn giá nước</th><td>{{WATER_PRICE}}</td></tr>
+    <tr><th>Trạng thái</th><td>{{STATUS}}</td></tr>
+  </table>
+  <p>Hai bên cam kết thực hiện đúng các điều khoản đã thống nhất, thanh toán đúng hạn và giữ gìn tài sản, an ninh, vệ sinh chung của khu trọ.</p>
+  <div class="signatures">
+    <div class="sign"><strong>Bên cho thuê</strong><br><em>Ký và ghi rõ họ tên</em></div>
+    <div class="sign"><strong>Bên thuê</strong><br><em>Ký và ghi rõ họ tên</em></div>
+  </div>
+</body>
+</html>

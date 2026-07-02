@@ -1,0 +1,49 @@
+HUONG DAN APP WINDOWS ORANGE - BAN ELECTRON JS
+
+1. File cai dat
+D:\ORANGE\dist\ORANGE Setup 2.0.0.exe
+
+2. Cach cai tren Windows
+- Bam dup file ORANGE Setup 2.0.0.exe.
+- Chon thu muc cai dat neu can.
+- Sau khi cai xong, Windows se tao shortcut ORANGE ngoai Desktop va Start Menu.
+
+3. Yeu cau truoc khi chay
+- May Windows can cai MySQL Server.
+- MySQL phai dang chay.
+- Neu chua co database, co the dung file SQL trong thu muc database hoac chay bo cai ORANGE da tao truoc do de nap du lieu mau.
+
+4. Lan dau mo app
+- App se hien man hinh cau hinh MySQL.
+- Nhap:
+  Host: localhost
+  Port: 3306
+  User: root
+  Mat khau: mat khau MySQL cua may
+  Database: orange_rental
+- Bam "Luu cau hinh va mo ORANGE".
+
+5. Cach app hoat dong
+- App duoc viet bang JavaScript voi Electron.
+- Khi mo ORANGE.exe, Electron khoi dong backend Node.js noi bo.
+- Backend ket noi MySQL that.
+- Frontend ORANGE duoc hien thi trong cua so desktop.
+- Nguoi dung su dung nhu phan mem cai tren laptop, khong can mo trinh duyet thu cong.
+
+6. Tai khoan demo
+- nhanvien01 / 12345678
+- chutro01 / 12345678
+- nguoithue01 / 12345678
+
+7. Demo nen trinh bay
+- Mo app tu icon ORANGE tren Desktop.
+- Dang nhap bang nhanvien01.
+- Vao Quan ly phong de xem du lieu.
+- Vao Lap hoa don va Ghi nhan thanh toan.
+- Vao Goi y gia thue de demo AI.
+- Vao Chatbot tu van de hoi:
+  + Phong nao dang trong?
+  + Thong tin phong P101
+  + Hoa don nao chua thanh toan?
+  + AI goi y gia thue dua vao du lieu nao?
+

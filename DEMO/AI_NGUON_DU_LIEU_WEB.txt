@@ -1,0 +1,45 @@
+NGUON DU LIEU WEB THAM KHAO CHO AI GOI Y GIA
+
+Luu y:
+- Cac dong TR-0025 den TR-0080 trong seed.mysql.sql la du lieu huan luyen tham khao.
+- Du lieu duoc quy doi thu cong tu cac khoang gia/listing cong khai, khong phai scrape hang loat.
+- Muc dich: phuc vu demo mo hinh AI goi y gia thue phong tro.
+- Khi trien khai that can bo sung nguon du lieu noi bo, lich su hop dong va tin dang da xac minh.
+
+Nguon Ha Noi:
+1. Dan Tri - gia phong tro Cau Giay 20-25m2 du do 5-5,5 trieu/thang
+   https://dantri.com.vn/bat-dong-san/tan-sinh-vien-toat-mo-hoi-tim-nha-tro-ha-noi-gia-lien-tuc-nhay-mua-20250903150144045.htm
+
+2. Bao Nghe An - bang gia thue nha tro/chung cu mini Ha Noi 09/2025
+   https://baonghean.vn/bang-gia-thue-nha-tro-va-chung-cu-mini-thang-9-2025-tai-ha-noi-10305772.html
+
+3. Phongtro.vn - phong tro Ha Noi duoi 20m2, cac listing 13-20m2
+   https://phongtro.vn/cho-thue-phong-tro-tp-ha-noi-dt-duoi-20m2-trang-1
+
+4. Meeyland - listing phong tro Trieu Khuc, Thanh Xuan 20m2
+   https://meeyland.com/cho-thue-phong-tro-thanh-xuan-ha-noi-i2222/306708205
+
+5. StudentJob - tong hop phong tro sinh vien Ha Noi
+   https://studentjob.vn/nha-tro-sinh-vien-ha-noi
+
+6. Phong tro Hoa Lac - Thach That, Ha Noi
+   https://phongtrohoalac.com/thue-phong-tro-thach-that-ha-noi-nha-tro-binh-an
+
+Nguon TP.HCM:
+7. Phongtro123 - thong ke phong tro Ho Chi Minh 2026
+   https://phongtro123.com/tinh-thanh/ho-chi-minh
+
+8. Phongtro.vn - cac listing phong tro TP.HCM
+   https://phongtro.vn/cho-thue-phong-tro-tp-ho-chi-minh-trang-137
+
+9. Batdongsan.com.vn - phong tro Quan 3 gia 1-3 trieu
+   https://batdongsan.com.vn/cho-thue-nha-tro-phong-tro-quan-3/gia-tu-1-trieu-den-3-trieu
+
+10. Nha Tot - phong tro Thu Duc duoi 20m2
+    https://www.nhatot.com/thue-phong-tro-thanh-pho-thu-duc-tp-ho-chi-minh-dien-tich-duoi-20m2-sdsi1
+
+11. BDS123 - phong tro Ho Chi Minh
+    https://bds123.vn/cho-thue-phong-tro-nha-tro-ho-chi-minh.html
+
+12. Bandoquyhoach - phong tro Tan Phu TP.HCM
+    https://bandoquyhoach.com.vn/cho-thue-phong-tro-quan-tan-phu-tp-ho-chi-minh

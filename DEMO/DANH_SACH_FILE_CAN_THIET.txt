@@ -1,0 +1,47 @@
+CAC FILE CAN THIET CHO DEMO
+
+1. File mo phan mem:
+- D:\ORANGE\ORANGE_PHAN_MEM.cmd
+- D:\ORANGE\CHAY_DU_AN.cmd
+
+2. File demo:
+- D:\ORANGE\DEMO\01_CHAY_PHAN_MEM_ORANGE.cmd
+- D:\ORANGE\DEMO\02_NAP_DU_LIEU_MAU.cmd
+- D:\ORANGE\DEMO\03_HUAN_LUYEN_AI.cmd
+- D:\ORANGE\DEMO\04_KIEM_TRA_DEMO.cmd
+- D:\ORANGE\DEMO\05_MO_LINK_WEB.cmd
+- D:\ORANGE\DEMO\AI_NGUON_DU_LIEU_WEB.txt
+
+3. File mau in:
+- D:\ORANGE\MAU_IN\mau_hop_dong.html
+- D:\ORANGE\MAU_IN\mau_hoa_don.html
+- D:\ORANGE\MAU_IN\HUONG_DAN_IMPORT_MAU_IN.txt
+
+4. Tai lieu tham khao:
+- D:\ORANGE\TAI_LIEU_THAM_KHAO\CHUYENDE1.docx
+- D:\ORANGE\TAI_LIEU_THAM_KHAO\2505.txt
+- D:\ORANGE\TAI_LIEU_THAM_KHAO\KB_009_A4_GiayChuyenTuyen_ND75_YH.doc
+
+5. Source frontend:
+- D:\ORANGE\rental_ai_frontend\index.html
+- D:\ORANGE\rental_ai_frontend\styles.css
+- D:\ORANGE\rental_ai_frontend\app.js
+
+6. Source backend:
+- D:\ORANGE\rental_ai_backend\server.js
+- D:\ORANGE\rental_ai_backend\config.js
+- D:\ORANGE\rental_ai_backend\package.json
+- D:\ORANGE\rental_ai_backend\node_modules
+
+7. Database:
+- D:\ORANGE\rental_ai_backend\database\schema.mysql.sql
+- D:\ORANGE\rental_ai_backend\database\seed.mysql.sql
+- D:\ORANGE\rental_ai_backend\database\init-database.js
+- D:\ORANGE\rental_ai_backend\database\mysql-store.js
+- D:\ORANGE\DEMO\SQL\schema.mysql.sql
+- D:\ORANGE\DEMO\SQL\seed.mysql.sql
+
+8. Dieu kien tren may demo:
+- MySQL dang chay cong 3306
+- Node.js hoac bo node trong D:\js
+- File .env da co trong D:\ORANGE\rental_ai_backend

@@ -1,0 +1,36 @@
+{
+  "name": "ORANGE - Quản lý phòng trọ",
+  "short_name": "ORANGE",
+  "description": "Phần mềm quản lý phòng trọ, hợp đồng, hóa đơn và chatbot tư vấn dữ liệu RAG.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#eef2f6",
+  "theme_color": "#172033",
+  "orientation": "landscape-primary",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "icons/orange-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Quản lý phòng",
+      "short_name": "Phòng",
+      "description": "Mở nhanh danh sách phòng trọ",
+      "url": "/?view=rooms",
+      "icons": [{ "src": "icons/orange-icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "AI tư vấn & gợi ý giá",
+      "short_name": "AI tư vấn",
+      "description": "Mở nhanh chatbot RAG và gợi ý giá thuê",
+      "url": "/?view=pricing",
+      "icons": [{ "src": "icons/orange-icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "orange-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Backend API for orange room rental management demo",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "db:init": "node database/init-database.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "mysql2": "^3.22.5"
+  }
+}

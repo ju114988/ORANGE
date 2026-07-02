@@ -1,0 +1,110 @@
+HUONG DAN TRIEN KHAI ORANGE - CHATBOT TU VAN DU LIEU RAG WORD2VEC
+
+1. Yeu cau cai dat
+- Node.js tu phien ban 18 tro len.
+- MySQL Server.
+- Database su dung: orange_rental.
+
+2. Cau hinh ket noi MySQL
+Mo file:
+D:\ORANGE\rental_ai_backend\.env
+
+Noi dung mau:
+PORT=4000
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=mat_khau_mysql_cua_ban
+DB_NAME=orange_rental
+
+3. Tao co so du lieu va nap du lieu mau
+Cach don gian:
+- Bam dup file D:\ORANGE\NAP_DU_LIEU_MAU.cmd
+- Cho den khi cua so bao hoan tat.
+
+Neu da co du lieu san va chi muon them module Chatbot RAG:
+- Bam dup file D:\ORANGE\CAP_NHAT_CHATBOT_RAG.cmd
+
+4. Trien khai thuc te tren may demo
+Lan dau trien khai:
+- Bam dup file D:\ORANGE\TRIEN_KHAI_THUC_TE.cmd
+- File nay se kiem tra package Node.js, cap nhat quyen Chatbot RAG, kiem tra backend va chay server.
+
+Nhung lan sau chi can chay nhanh:
+- Bam dup file D:\ORANGE\CHAY_ORANGE_THUC_TE.cmd
+- File nay se chay ORANGE o che do nen va tu mo trinh duyet.
+
+Dung server:
+- Bam dup file D:\ORANGE\DUNG_ORANGE.cmd
+
+5. Chay phan mem theo cach terminal
+Bam dup file:
+D:\ORANGE\CHAY_DU_AN.cmd
+
+Sau do mo trinh duyet:
+http://localhost:4000/
+
+6. Tai khoan demo
+- Nhan vien he thong:
+  Ten dang nhap: nhanvien01
+  Mat khau: 12345678
+
+- Chu tro:
+  Ten dang nhap: chutro01
+  Mat khau: 12345678
+
+- Nguoi thue:
+  Ten dang nhap: nguoithue01
+  Mat khau: 12345678
+
+7. Demo chatbot RAG
+Sau khi dang nhap, chon module:
+Chatbot tu van
+
+Cau hoi mau:
+- Tu van phong trong duoi 3 trieu co dieu hoa.
+- Tu van phong rong tu 20m2 co noi that.
+- So sanh P102 va P301.
+- Tim phong duoi 3 trieu gan truong co gac va cho de xe.
+- Phong nao dang trong?
+- Thong tin phong P101
+- Hoa don nao chua thanh toan?
+- Hop dong nao dang hieu luc?
+- Nguoi thue phong P101 la ai?
+- AI goi y gia thue dua vao du lieu nao?
+- Quy trinh lap hoa don nhu the nao?
+
+8. Nguyen ly hoat dong de trinh bay bao cao
+Chatbot su dung mo hinh RAG ket hop Word2Vec noi bo:
+- Lay du lieu that tu MySQL: phong, tien nghi, nguoi thue, hop dong, hoa don, thanh toan, tai khoan, vai tro, quyen chuc nang, cai dat he thong, goi y gia AI, mau huan luyen AI, bao cao doanh thu va quy trinh/chinh sach nghiep vu.
+- Bien moi ban ghi thanh mot tai lieu ngan trong kho tri thuc.
+- Tach tu cau hoi va tai lieu.
+- Tao vector tu theo cach Word2Vec cuc bo dua tren ngu canh xuat hien cua tu.
+- Tinh vector trung binh cho cau hoi va tung tai lieu.
+- Dung cosine similarity de tim tai lieu gan nhat.
+- Tao cau tra loi dua tren du lieu truy xuat va hien thi nguon tham chieu.
+
+Sau khi mo rong, chatbot co the tra loi cac nhom cau hoi:
+- Nguon du lieu chatbot dang dung.
+- Tu van phong theo ngan sach, dien tich, trang thai va tien nghi.
+- So sanh hai phong theo gia, dien tich, trang thai va tien nghi.
+- Neu du lieu chua co truong rieng nhu vi tri gan truong, gac lung, cho de xe, chatbot se noi ro va khong tu bia thong tin.
+- Phong trong, thong tin phong va tien nghi theo phong.
+- Nguoi thue, hop dong, hoa don, phieu thanh toan va cong no.
+- Tai khoan, vai tro va phan quyen.
+- Goi y gia thue, mau huan luyen AI va trang thai model.
+- Bao cao doanh thu, ty le lap day va quy trinh/chinh sach van hanh.
+
+9. API backend chatbot
+Endpoint:
+POST http://localhost:4000/api/chatbot/ask
+
+Body JSON:
+{
+  "question": "Phong nao dang trong?"
+}
+
+Ket qua tra ve gom:
+- answer: cau tra loi cua chatbot.
+- sources: cac nguon du lieu RAG da truy xuat.
+- retrieval: thong tin thuat toan, so tai lieu va diem gan nhat.

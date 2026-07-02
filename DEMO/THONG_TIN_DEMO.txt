@@ -1,0 +1,57 @@
+THONG TIN DEMO DU AN ORANGE
+
+1. Link web:
+http://localhost:4000/
+
+2. Thu muc du an:
+D:\ORANGE
+
+3. Cach demo nhanh:
+- Bam dup ORANGE_PHAN_MEM.cmd o thu muc D:\ORANGE
+- Hoac vao thu muc DEMO va chay 01_CHAY_PHAN_MEM_ORANGE.cmd
+
+4. Tai khoan demo:
+- Chu tro: chutro01 / 12345678
+- Nguoi thue: nguoithue01 / 12345678
+- Nhan vien he thong: nhanvien01 / 12345678
+
+5. Database MySQL:
+- Host: localhost
+- Port: 3306
+- Database: orange_rental
+- User: root
+
+6. File SQL:
+- D:\ORANGE\rental_ai_backend\database\schema.mysql.sql
+- D:\ORANGE\rental_ai_backend\database\seed.mysql.sql
+- D:\ORANGE\DEMO\SQL\schema.mysql.sql
+- D:\ORANGE\DEMO\SQL\seed.mysql.sql
+
+7. Thu tu demo de on dinh:
+- 02_NAP_DU_LIEU_MAU.cmd
+- 01_CHAY_PHAN_MEM_ORANGE.cmd
+- 03_HUAN_LUYEN_AI.cmd
+- 04_KIEM_TRA_DEMO.cmd
+
+8. Cac module trong phan mem:
+- Quan ly phong
+- Quan ly nguoi thue
+- Tao hop dong
+- Gia han/ket thuc hop dong
+- Lap hoa don
+- Ghi nhan thanh toan
+- Bao cao doanh thu
+- Goi y gia thue AI
+- Cai dat he thong va phan chuc nang
+
+9. Nguon du lieu AI:
+- Xem file D:\ORANGE\DEMO\AI_NGUON_DU_LIEU_WEB.txt
+- Tap huan luyen trong seed hien co 80 mau.
+
+10. Mau in hoa don/hop dong:
+- D:\ORANGE\MAU_IN\mau_hop_dong.html
+- D:\ORANGE\MAU_IN\mau_hoa_don.html
+- Import truc tiep trong module Gia han/ket thuc hop dong va Lap hoa don.
+
+11. Tai lieu tham khao:
+- D:\ORANGE\TAI_LIEU_THAM_KHAO

@@ -1,0 +1,55 @@
+{
+  "name": "orange-windows-app",
+  "version": "2.0.15",
+  "private": true,
+  "description": "ORANGE Windows desktop app built with Electron",
+  "main": "desktop-main.js",
+  "scripts": {
+    "desktop": "electron .",
+    "dist": "electron-builder --win nsis",
+    "pack": "electron-builder --win dir"
+  },
+  "build": {
+    "appId": "vn.orange.rental",
+    "productName": "ORANGE",
+    "asar": false,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "desktop-main.js",
+      "desktop-preload.js",
+      "build/orange.ico",
+      "build/orange-icon.png",
+      "package.json",
+      "rental_ai_backend/**/*",
+      "rental_ai_frontend/**/*",
+      "!rental_ai_backend/.env",
+      "!rental_ai_backend/node_modules/.cache/**/*"
+    ],
+    "extraMetadata": {
+      "main": "desktop-main.js"
+    },
+    "icon": "build/orange.ico",
+    "win": {
+      "icon": "build/orange.ico",
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "ORANGE",
+      "installerIcon": "build/orange.ico",
+      "uninstallerIcon": "build/orange.ico"
+    }
+  },
+  "dependencies": {
+    "mysql2": "^3.22.5"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  }
+}

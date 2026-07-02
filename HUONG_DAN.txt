@@ -1,0 +1,28 @@
+DU AN ORANGE
+
+Thu muc chinh:
+- rental_ai_frontend: giao dien web
+- rental_ai_backend: backend Node.js va ket noi MySQL
+
+Cach chay nhanh:
+1. Bam dup file CHAY_DU_AN.cmd
+2. Mo trinh duyet: http://localhost:4000/
+
+Cach nap lai du lieu mau:
+1. Bam dup file NAP_DU_LIEU_MAU.cmd
+2. Du lieu trong database orange_rental se duoc tao lai theo file seed.
+
+File SQL:
+- rental_ai_backend\database\schema.mysql.sql
+- rental_ai_backend\database\seed.mysql.sql
+
+Mau in:
+- MAU_IN\mau_hop_dong.html
+- MAU_IN\mau_hoa_don.html
+
+Tai lieu tham khao:
+- TAI_LIEU_THAM_KHAO
+
+Tai khoan demo:
+- Chu tro: chutro01 / 12345678
+- Nguoi thue: nguoithue01 / 12345678

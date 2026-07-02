@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biểu đồ UML dự án ORANGE</title>
+  <style>
+    :root {
+      --bg: #eef3f8;
+      --paper: #ffffff;
+      --ink: #172033;
+      --muted: #5b677a;
+      --line: #cfd8e6;
+      --blue: #2563eb;
+      --cyan: #0891b2;
+      --green: #059669;
+      --amber: #d97706;
+      --violet: #7c3aed;
+      --red: #dc2626;
+      --soft: #f8fbff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    .page {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: end;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+
+    h1, h2, p { margin: 0; }
+
+    h1 {
+      font-size: 30px;
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      font-size: 20px;
+      margin-bottom: 8px;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      max-width: 850px;
+      margin-top: 8px;
+    }
+
+    .badge {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 16px;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-weight: 700;
+    }
+
+    .focus-note {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin: 0 0 16px;
+      font-weight: 700;
+    }
+
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+      margin-bottom: 18px;
+      padding: 16px;
+      overflow: hidden;
+    }
+
+    .note {
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .report-ref {
+      background: #f8fbff;
+      border: 1px solid #dbeafe;
+      border-left: 4px solid var(--blue);
+      border-radius: 8px;
+      color: #1e3a8a;
+      font-weight: 700;
+      margin: 0 0 12px;
+      padding: 9px 12px;
+    }
+
+    .diagram {
+      width: 100%;
+      border: 1px solid #e5ebf3;
+      border-radius: 8px;
+      background: #fbfdff;
+      overflow: auto;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      min-width: 980px;
+      height: auto;
+    }
+
+    .box { fill: #ffffff; stroke: #334155; stroke-width: 1.4; }
+    .box-soft { fill: #f8fbff; stroke: #334155; stroke-width: 1.4; }
+    .boundary { fill: #ffffff; stroke: #2563eb; stroke-width: 2; stroke-dasharray: 8 6; }
+    .ellipse { fill: #f8fbff; stroke: #2563eb; stroke-width: 1.6; }
+    .actor-line { stroke: #172033; stroke-width: 2; stroke-linecap: round; }
+    .arrow { stroke: #334155; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    .dash { stroke: #64748b; stroke-width: 1.4; fill: none; stroke-dasharray: 6 5; marker-end: url(#arrow); }
+    .life { stroke: #94a3b8; stroke-width: 1.4; stroke-dasharray: 6 5; }
+    .title { font-size: 16px; font-weight: 800; fill: #172033; }
+    .small-title { font-size: 14px; font-weight: 800; fill: #172033; }
+    .text { font-size: 13px; fill: #172033; }
+    .muted { font-size: 12px; fill: #64748b; }
+    .label { font-size: 12px; font-weight: 700; fill: #334155; }
+    .module { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; }
+    .data { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; }
+    .ai { fill: #f5f3ff; stroke: #7c3aed; stroke-width: 1.5; }
+    .warning { fill: #fff7ed; stroke: #d97706; stroke-width: 1.5; }
+
+    @media (max-width: 900px) {
+      .page { padding: 14px; }
+      header { grid-template-columns: 1fr; }
+      h1 { font-size: 24px; }
+      svg { min-width: 920px; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .page { max-width: none; padding: 0; }
+      .panel { box-shadow: none; break-inside: avoid; }
+      .nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div>
+        <h1>Biểu đồ UML dự án ORANGE</h1>
+        <p class="subtitle">Các biểu đồ UML cần đưa vào báo cáo hệ thống quản lý phòng trọ tích hợp AI gợi ý giá thuê.</p>
+      </div>
+      <div class="badge">File HTML mở trực tiếp</div>
+    </header>
+
+    <nav class="nav">
+      <a href="#usecase">Use Case</a>
+      <a href="#activity-main">Biểu đồ hoạt động tổng quát</a>
+      <a href="#activity">Biểu đồ hoạt động AI</a>
+      <a href="#class">Class</a>
+      <a href="#sequence">Sequence AI</a>
+      <a href="#component">Component</a>
+      <a href="#deployment">Deployment</a>
+    </nav>
+
+    <div class="focus-note">Biểu đồ hoạt động nằm ngay mục 2 và mục 4. Mục 2 là hoạt động tổng quát của hệ thống, mục 4 là hoạt động riêng cho AI gợi ý giá thuê.</div>
+
+    <section class="panel" id="usecase">
+      <h2>1. Biểu đồ Use Case tổng quát</h2>
+      <p class="note">Dùng cho phần phân tích yêu cầu chức năng. Biểu đồ thể hiện vai trò Chủ trọ, Nhân viên hệ thống và Người thuê với các chức năng chính của ORANGE.</p>
+      <p class="report-ref">Tương ứng trong báo cáo: Chương 2 - Danh sách chức năng sử dụng; Ma trận yêu cầu và chức năng.</p>
+      <div class="diagram">
+        <svg viewBox="0 0 1200 720" aria-label="Biểu đồ use case tổng quát">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"></path>
+            </marker>
+          </defs>
+          <rect class="boundary" x="235" y="40" width="730" height="635" rx="12"></rect>
+          <text class="title" x="600" y="68" text-anchor="middle">Hệ thống ORANGE - Quản lý phòng trọ tích hợp AI</text>
+
+          <circle cx="95" cy="140" r="18" fill="#fff" stroke="#172033" stroke-width="2"></circle>
+          <line class="actor-line" x1="95" y1="158" x2="95" y2="218"></line>
+          <line class="actor-line" x1="65" y1="180" x2="125" y2="180"></line>
+          <line class="actor-line" x1="95" y1="218" x2="68" y2="260"></line>
+          <line class="actor-line" x1="95" y1="218" x2="122" y2="260"></line>
+          <text class="label" x="95" y="292" text-anchor="middle">Chủ trọ</text>
+
+          <circle cx="95" cy="400" r="18" fill="#fff" stroke="#172033" stroke-width="2"></circle>
+          <line class="actor-line" x1="95" y1="418" x2="95" y2="478"></line>
+          <line class="actor-line" x1="65" y1="440" x2="125" y2="440"></line>
+          <line class="actor-line" x1="95" y1="478" x2="68" y2="520"></line>
+          <line class="actor-line" x1="95" y1="478" x2="122" y2="520"></line>
+          <text class="label" x="95" y="552" text-anchor="middle">Nhân viên</text>
+          <text class="label" x="95" y="570" text-anchor="middle">hệ thống</text>
+
+          <circle cx="1080" cy="255" r="18" fill="#fff" stroke="#172033" stroke-width="2"></circle>
+          <line class="actor-line" x1="1080" y1="273" x2="1080" y2="333"></line>
+          <line class="actor-line" x1="1050" y1="295" x2="1110" y2="295"></line>
+          <line class="actor-line" x1="1080" y1="333" x2="1053" y2="375"></line>
+          <line class="actor-line" x1="1080" y1="333" x2="1107" y2="375"></line>
+          <text class="label" x="1080" y="407" text-anchor="middle">Người thuê</text>
+
+          <ellipse class="ellipse" cx="410" cy="120" rx="105" ry="32"></ellipse>
+          <text class="text" x="410" y="125" text-anchor="middle">Đăng nhập</text>
+          <ellipse class="ellipse" cx="410" cy="205" rx="105" ry="34"></ellipse>
+          <text class="text" x="410" y="201" text-anchor="middle">Quản lý</text>
+          <text class="text" x="410" y="219" text-anchor="middle">phòng</text>
+          <ellipse class="ellipse" cx="410" cy="295" rx="105" ry="34"></ellipse>
+          <text class="text" x="410" y="291" text-anchor="middle">Quản lý</text>
+          <text class="text" x="410" y="309" text-anchor="middle">người thuê</text>
+          <ellipse class="ellipse" cx="410" cy="385" rx="105" ry="34"></ellipse>
+          <text class="text" x="410" y="381" text-anchor="middle">Tạo và quản lý</text>
+          <text class="text" x="410" y="399" text-anchor="middle">hợp đồng</text>
+          <ellipse class="ellipse" cx="410" cy="475" rx="105" ry="34"></ellipse>
+          <text class="text" x="410" y="471" text-anchor="middle">Lập hóa đơn</text>
+          <text class="text" x="410" y="489" text-anchor="middle">và thanh toán</text>
+
+          <ellipse class="ellipse" cx="710" cy="160" rx="115" ry="34"></ellipse>
+          <text class="text" x="710" y="156" text-anchor="middle">Gia hạn / kết thúc</text>
+          <text class="text" x="710" y="174" text-anchor="middle">hợp đồng</text>
+          <ellipse class="ellipse" cx="710" cy="250" rx="115" ry="34"></ellipse>
+          <text class="text" x="710" y="246" text-anchor="middle">Báo cáo</text>
+          <text class="text" x="710" y="264" text-anchor="middle">doanh thu</text>
+          <ellipse class="ellipse" cx="710" cy="340" rx="115" ry="34"></ellipse>
+          <text class="text" x="710" y="336" text-anchor="middle">AI gợi ý</text>
+          <text class="text" x="710" y="354" text-anchor="middle">giá thuê</text>
+          <ellipse class="ellipse" cx="710" cy="430" rx="115" ry="34"></ellipse>
+          <text class="text" x="710" y="426" text-anchor="middle">Cài đặt và</text>
+          <text class="text" x="710" y="444" text-anchor="middle">phân quyền</text>
+          <ellipse class="ellipse" cx="710" cy="520" rx="115" ry="34"></ellipse>
+          <text class="text" x="710" y="516" text-anchor="middle">Import mẫu in</text>
+          <text class="text" x="710" y="534" text-anchor="middle">hóa đơn/hợp đồng</text>
+
+          <ellipse class="ellipse" cx="835" cy="600" rx="115" ry="34"></ellipse>
+          <text class="text" x="835" y="596" text-anchor="middle">Xem hóa đơn và</text>
+          <text class="text" x="835" y="614" text-anchor="middle">lịch sử bản thân</text>
+
+          <path class="arrow" d="M130 170 C200 150 250 128 305 122"></path>
+          <path class="arrow" d="M130 190 C210 200 245 205 305 205"></path>
+          <path class="arrow" d="M130 205 C215 260 250 292 305 295"></path>
+          <path class="arrow" d="M130 225 C210 330 250 380 305 385"></path>
+          <path class="arrow" d="M130 245 C205 420 250 470 305 475"></path>
+          <path class="arrow" d="M128 450 C245 420 295 390 305 385"></path>
+          <path class="arrow" d="M128 462 C245 468 280 475 305 475"></path>
+          <path class="arrow" d="M128 475 C300 520 520 530 595 520"></path>
+          <path class="arrow" d="M128 490 C280 365 520 340 595 340"></path>
+          <path class="arrow" d="M128 505 C325 445 520 430 595 430"></path>
+          <path class="arrow" d="M128 520 C315 250 530 250 595 250"></path>
+          <path class="arrow" d="M1045 305 C985 370 930 520 950 592"></path>
+          <path class="arrow" d="M1048 290 C960 250 920 160 825 160"></path>
+
+          <path class="dash" d="M525 475 C575 455 595 440 608 430"></path>
+          <text class="muted" x="565" y="442">include</text>
+          <path class="dash" d="M515 385 C590 365 610 350 596 340"></path>
+          <text class="muted" x="550" y="360">include</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="panel" id="activity-main">
+      <h2>2. Biểu đồ hoạt động tổng quát của hệ thống</h2>
+      <p class="note">Dùng cho phần phân tích quy trình nghiệp vụ. Biểu đồ mô tả luồng hoạt động chính từ đăng nhập, kiểm tra phân quyền, xử lý từng module và lưu dữ liệu vào MySQL.</p>
+      <p class="report-ref">Tương ứng trong báo cáo: Phân tích chi tiết bổ sung; Chương 4 - Sản phẩm phần mềm; Bảng quy tắc nghiệp vụ.</p>
+      <div class="diagram">
+        <svg viewBox="0 0 1200 720" aria-label="Biểu đồ hoạt động tổng quát hệ thống ORANGE">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"></path>
+            </marker>
+          </defs>
+
+          <rect class="box-soft" x="50" y="70" width="250" height="590" rx="10"></rect>
+          <text class="title" x="175" y="105" text-anchor="middle">Người dùng</text>
+          <rect class="box-soft" x="330" y="70" width="250" height="590" rx="10"></rect>
+          <text class="title" x="455" y="105" text-anchor="middle">Frontend</text>
+          <rect class="box-soft" x="610" y="70" width="250" height="590" rx="10"></rect>
+          <text class="title" x="735" y="105" text-anchor="middle">Backend API</text>
+          <rect class="box-soft" x="890" y="70" width="250" height="590" rx="10"></rect>
+          <text class="title" x="1015" y="105" text-anchor="middle">MySQL / AI</text>
+
+          <circle cx="175" cy="145" r="15" fill="#172033"></circle>
+          <rect class="module" x="85" y="190" width="180" height="46" rx="23"></rect>
+          <text class="text" x="175" y="218" text-anchor="middle">Nhập tên đăng nhập</text>
+          <rect class="module" x="365" y="190" width="180" height="46" rx="23"></rect>
+          <text class="text" x="455" y="218" text-anchor="middle">Gửi yêu cầu đăng nhập</text>
+          <rect class="module" x="645" y="190" width="180" height="46" rx="23"></rect>
+          <text class="text" x="735" y="218" text-anchor="middle">Xác thực tài khoản</text>
+          <rect class="data" x="925" y="190" width="180" height="46" rx="23"></rect>
+          <text class="text" x="1015" y="218" text-anchor="middle">Đọc users/permissions</text>
+
+          <polygon class="warning" points="455,275 545,325 455,375 365,325"></polygon>
+          <text class="text" x="455" y="322" text-anchor="middle">Có quyền</text>
+          <text class="text" x="455" y="340" text-anchor="middle">module?</text>
+
+          <rect class="module" x="85" y="415" width="180" height="46" rx="23"></rect>
+          <text class="text" x="175" y="443" text-anchor="middle">Chọn chức năng</text>
+          <rect class="module" x="365" y="415" width="180" height="46" rx="23"></rect>
+          <text class="text" x="455" y="443" text-anchor="middle">Hiển thị form/module</text>
+          <rect class="module" x="645" y="415" width="180" height="46" rx="23"></rect>
+          <text class="text" x="735" y="443" text-anchor="middle">Xử lý nghiệp vụ</text>
+          <rect class="data" x="925" y="415" width="180" height="46" rx="23"></rect>
+          <text class="text" x="1015" y="443" text-anchor="middle">Lưu / đọc dữ liệu</text>
+
+          <rect class="ai" x="645" y="515" width="180" height="46" rx="23"></rect>
+          <text class="text" x="735" y="543" text-anchor="middle">Nếu là AI: dự đoán giá</text>
+          <rect class="data" x="925" y="515" width="180" height="46" rx="23"></rect>
+          <text class="text" x="1015" y="543" text-anchor="middle">Model + mẫu huấn luyện</text>
+
+          <rect class="module" x="365" y="600" width="180" height="46" rx="23"></rect>
+          <text class="text" x="455" y="628" text-anchor="middle">Cập nhật giao diện</text>
+          <circle cx="175" cy="623" r="16" fill="#fff" stroke="#172033" stroke-width="4"></circle>
+          <circle cx="175" cy="623" r="9" fill="#172033"></circle>
+
+          <path class="arrow" d="M175 160 L175 190"></path>
+          <path class="arrow" d="M265 213 L365 213"></path>
+          <path class="arrow" d="M545 213 L645 213"></path>
+          <path class="arrow" d="M825 213 L925 213"></path>
+          <path class="arrow" d="M1015 236 C1015 320 560 250 515 292"></path>
+          <path class="arrow" d="M455 375 L455 415"></path>
+          <text class="label" x="482" y="398">Có</text>
+          <path class="arrow" d="M365 325 C265 325 175 350 175 415"></path>
+          <text class="label" x="315" y="312">Không: ẩn module</text>
+          <path class="arrow" d="M265 438 L365 438"></path>
+          <path class="arrow" d="M545 438 L645 438"></path>
+          <path class="arrow" d="M825 438 L925 438"></path>
+          <path class="arrow" d="M735 461 L735 515"></path>
+          <text class="label" x="756" y="493">nhánh AI</text>
+          <path class="arrow" d="M825 538 L925 538"></path>
+          <path class="arrow" d="M925 438 C820 595 640 610 545 623"></path>
+          <path class="arrow" d="M365 623 L191 623"></path>
+
+          <text class="muted" x="175" y="493" text-anchor="middle">Quản lý phòng, người thuê,</text>
+          <text class="muted" x="175" y="511" text-anchor="middle">hợp đồng, hóa đơn, thanh toán</text>
+          <text class="muted" x="1015" y="493" text-anchor="middle">rooms, tenants, contracts,</text>
+          <text class="muted" x="1015" y="511" text-anchor="middle">invoices, payments</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="panel" id="class">
+      <h2>3. Biểu đồ Class / Domain Model</h2>
+      <p class="note">Dùng cho phần thiết kế dữ liệu và thiết kế lớp nghiệp vụ. Biểu đồ mô tả các thực thể chính, quan hệ hợp đồng - hóa đơn - thanh toán và nhóm AI.</p>
+      <p class="report-ref">Tương ứng trong báo cáo: Phần thiết kế cơ sở dữ liệu; Đặc tả dữ liệu đầu vào cho AI; AI.6 - Thiết kế cơ sở dữ liệu và API.</p>
+      <div class="diagram">
+        <svg viewBox="0 0 1200 780" aria-label="Biểu đồ class domain model">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"></path>
+            </marker>
+          </defs>
+
+          <rect class="module" x="40" y="45" width="185" height="120" rx="6"></rect>
+          <text class="small-title" x="132" y="70" text-anchor="middle">UserAccount</text>
+          <line x1="40" y1="82" x2="225" y2="82" stroke="#2563eb"></line>
+          <text class="text" x="52" y="104">+ id</text>
+          <text class="text" x="52" y="123">+ fullName</text>
+          <text class="text" x="52" y="142">+ username</text>
+          <text class="text" x="52" y="161">+ role</text>
+
+          <rect class="module" x="280" y="45" width="185" height="120" rx="6"></rect>
+          <text class="small-title" x="372" y="70" text-anchor="middle">Permission</text>
+          <line x1="280" y1="82" x2="465" y2="82" stroke="#2563eb"></line>
+          <text class="text" x="292" y="104">+ code</text>
+          <text class="text" x="292" y="123">+ module</text>
+          <text class="text" x="292" y="142">+ action</text>
+          <text class="text" x="292" y="161">+ description</text>
+
+          <rect class="box" x="40" y="235" width="185" height="150" rx="6"></rect>
+          <text class="small-title" x="132" y="260" text-anchor="middle">Room</text>
+          <line x1="40" y1="272" x2="225" y2="272" stroke="#334155"></line>
+          <text class="text" x="52" y="294">+ code</text>
+          <text class="text" x="52" y="313">+ areaM2</text>
+          <text class="text" x="52" y="332">+ rentPrice</text>
+          <text class="text" x="52" y="351">+ electricPrice</text>
+          <text class="text" x="52" y="370">+ status</text>
+
+          <rect class="box" x="280" y="235" width="185" height="150" rx="6"></rect>
+          <text class="small-title" x="372" y="260" text-anchor="middle">Tenant</text>
+          <line x1="280" y1="272" x2="465" y2="272" stroke="#334155"></line>
+          <text class="text" x="292" y="294">+ code</text>
+          <text class="text" x="292" y="313">+ fullName</text>
+          <text class="text" x="292" y="332">+ phone</text>
+          <text class="text" x="292" y="351">+ idCard</text>
+          <text class="text" x="292" y="370">+ address</text>
+
+          <rect class="box" x="520" y="235" width="185" height="150" rx="6"></rect>
+          <text class="small-title" x="612" y="260" text-anchor="middle">Contract</text>
+          <line x1="520" y1="272" x2="705" y2="272" stroke="#334155"></line>
+          <text class="text" x="532" y="294">+ code</text>
+          <text class="text" x="532" y="313">+ roomCode</text>
+          <text class="text" x="532" y="332">+ tenantCode</text>
+          <text class="text" x="532" y="351">+ termMonths</text>
+          <text class="text" x="532" y="370">+ status</text>
+
+          <rect class="box" x="760" y="235" width="185" height="150" rx="6"></rect>
+          <text class="small-title" x="852" y="260" text-anchor="middle">Invoice</text>
+          <line x1="760" y1="272" x2="945" y2="272" stroke="#334155"></line>
+          <text class="text" x="772" y="294">+ code</text>
+          <text class="text" x="772" y="313">+ period</text>
+          <text class="text" x="772" y="332">+ rentAmount</text>
+          <text class="text" x="772" y="351">+ totalAmount</text>
+          <text class="text" x="772" y="370">+ status</text>
+
+          <rect class="box" x="1000" y="235" width="165" height="150" rx="6"></rect>
+          <text class="small-title" x="1082" y="260" text-anchor="middle">Payment</text>
+          <line x1="1000" y1="272" x2="1165" y2="272" stroke="#334155"></line>
+          <text class="text" x="1012" y="294">+ code</text>
+          <text class="text" x="1012" y="313">+ invoiceCode</text>
+          <text class="text" x="1012" y="332">+ amount</text>
+          <text class="text" x="1012" y="351">+ paidAt</text>
+          <text class="text" x="1012" y="370">+ method</text>
+
+          <rect class="box" x="40" y="455" width="185" height="130" rx="6"></rect>
+          <text class="small-title" x="132" y="480" text-anchor="middle">Amenity</text>
+          <line x1="40" y1="492" x2="225" y2="492" stroke="#334155"></line>
+          <text class="text" x="52" y="514">+ name</text>
+          <text class="text" x="52" y="533">+ price</text>
+          <text class="text" x="52" y="552">+ isSelected</text>
+
+          <rect class="ai" x="330" y="455" width="205" height="150" rx="6"></rect>
+          <text class="small-title" x="432" y="480" text-anchor="middle">PriceSuggestion</text>
+          <line x1="330" y1="492" x2="535" y2="492" stroke="#7c3aed"></line>
+          <text class="text" x="342" y="514">+ suggestionCode</text>
+          <text class="text" x="342" y="533">+ inputFeatures</text>
+          <text class="text" x="342" y="552">+ suggestedPrice</text>
+          <text class="text" x="342" y="571">+ confidence</text>
+          <text class="text" x="342" y="590">+ factors</text>
+
+          <rect class="ai" x="605" y="455" width="205" height="150" rx="6"></rect>
+          <text class="small-title" x="707" y="480" text-anchor="middle">AIPriceModel</text>
+          <line x1="605" y1="492" x2="810" y2="492" stroke="#7c3aed"></line>
+          <text class="text" x="617" y="514">+ modelCode</text>
+          <text class="text" x="617" y="533">+ algorithm</text>
+          <text class="text" x="617" y="552">+ weightsJson</text>
+          <text class="text" x="617" y="571">+ mae / rmse / r2</text>
+          <text class="text" x="617" y="590">+ isActive</text>
+
+          <rect class="ai" x="880" y="455" width="230" height="150" rx="6"></rect>
+          <text class="small-title" x="995" y="480" text-anchor="middle">AITrainingSample</text>
+          <line x1="880" y1="492" x2="1110" y2="492" stroke="#7c3aed"></line>
+          <text class="text" x="892" y="514">+ areaM2, floorNumber</text>
+          <text class="text" x="892" y="533">+ marketArea</text>
+          <text class="text" x="892" y="552">+ furnitureLevel</text>
+          <text class="text" x="892" y="571">+ amenities</text>
+          <text class="text" x="892" y="590">+ observedPrice</text>
+
+          <path class="arrow" d="M225 105 L280 105"></path>
+          <text class="muted" x="242" y="96">n-n</text>
+          <path class="arrow" d="M225 310 L280 310"></path>
+          <text class="muted" x="239" y="302">gán thuê</text>
+          <path class="arrow" d="M465 310 L520 310"></path>
+          <text class="muted" x="477" y="302">1-n</text>
+          <path class="arrow" d="M225 342 C335 420 450 420 520 342"></path>
+          <text class="muted" x="350" y="426">phòng có hợp đồng</text>
+          <path class="arrow" d="M705 310 L760 310"></path>
+          <text class="muted" x="718" y="302">1-n</text>
+          <path class="arrow" d="M945 310 L1000 310"></path>
+          <text class="muted" x="958" y="302">1-n</text>
+          <path class="arrow" d="M132 385 L132 455"></path>
+          <text class="muted" x="146" y="424">1-n</text>
+          <path class="dash" d="M225 275 C260 210 300 170 350 165"></path>
+          <text class="muted" x="255" y="206">quản lý</text>
+          <path class="dash" d="M225 355 C300 450 330 495 330 525"></path>
+          <text class="muted" x="240" y="438">dữ liệu đầu vào AI</text>
+          <path class="arrow" d="M535 530 L605 530"></path>
+          <text class="muted" x="552" y="520">dùng</text>
+          <path class="arrow" d="M880 530 L810 530"></path>
+          <text class="muted" x="825" y="520">huấn luyện</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="panel" id="activity">
+      <h2>4. Biểu đồ hoạt động - AI gợi ý giá thuê</h2>
+      <p class="note">Dùng cho phần mô tả luồng xử lý AI: nhập dữ liệu, kiểm tra model, huấn luyện hoặc fallback, dự đoán và lưu lịch sử.</p>
+      <p class="report-ref">Tương ứng trong báo cáo: AI.4 - Thuật toán sử dụng; AI.5 - Quy trình dự đoán giá thuê; AI.7 - Kết quả thử nghiệm.</p>
+      <div class="diagram">
+        <svg viewBox="0 0 1200 660" aria-label="Biểu đồ activity AI gợi ý giá">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"></path>
+            </marker>
+          </defs>
+          <circle cx="600" cy="45" r="16" fill="#172033"></circle>
+          <rect class="box-soft" x="470" y="85" width="260" height="48" rx="24"></rect>
+          <text class="text" x="600" y="114" text-anchor="middle">Người dùng nhập thông tin phòng</text>
+          <rect class="box-soft" x="470" y="165" width="260" height="48" rx="24"></rect>
+          <text class="text" x="600" y="194" text-anchor="middle">Frontend gửi POST /api/price-suggestions</text>
+          <rect class="box-soft" x="470" y="245" width="260" height="48" rx="24"></rect>
+          <text class="text" x="600" y="274" text-anchor="middle">Backend chuẩn hóa dữ liệu đầu vào</text>
+          <polygon class="warning" points="600,325 715,390 600,455 485,390"></polygon>
+          <text class="text" x="600" y="386" text-anchor="middle">Có model</text>
+          <text class="text" x="600" y="404" text-anchor="middle">AI active?</text>
+
+          <rect class="ai" x="220" y="505" width="240" height="54" rx="24"></rect>
+          <text class="text" x="340" y="528" text-anchor="middle">Huấn luyện Ridge Regression</text>
+          <text class="muted" x="340" y="546" text-anchor="middle">từ ai_price_training_samples</text>
+
+          <polygon class="warning" points="600,500 690,550 600,600 510,550"></polygon>
+          <text class="text" x="600" y="546" text-anchor="middle">Huấn luyện</text>
+          <text class="text" x="600" y="564" text-anchor="middle">thành công?</text>
+
+          <rect class="ai" x="795" y="505" width="240" height="54" rx="24"></rect>
+          <text class="text" x="915" y="528" text-anchor="middle">Dự đoán bằng model active</text>
+          <text class="muted" x="915" y="546" text-anchor="middle">weights_json + means/scales</text>
+
+          <rect class="warning" x="470" y="595" width="260" height="44" rx="22"></rect>
+          <text class="text" x="600" y="622" text-anchor="middle">Dùng công thức fallback</text>
+
+          <rect class="box-soft" x="795" y="595" width="240" height="44" rx="22"></rect>
+          <text class="text" x="915" y="622" text-anchor="middle">Lưu lịch sử gợi ý giá</text>
+
+          <path class="arrow" d="M600 61 L600 85"></path>
+          <path class="arrow" d="M600 133 L600 165"></path>
+          <path class="arrow" d="M600 213 L600 245"></path>
+          <path class="arrow" d="M600 293 L600 325"></path>
+          <path class="arrow" d="M715 390 C800 390 915 430 915 505"></path>
+          <text class="label" x="765" y="382">Có</text>
+          <path class="arrow" d="M485 390 C395 390 340 430 340 505"></path>
+          <text class="label" x="430" y="382">Không</text>
+          <path class="arrow" d="M460 532 C500 535 530 540 545 550"></path>
+          <path class="arrow" d="M690 550 C735 550 770 535 795 532"></path>
+          <text class="label" x="720" y="540">Có</text>
+          <path class="arrow" d="M600 600 L600 595"></path>
+          <text class="label" x="625" y="588">Không</text>
+          <path class="arrow" d="M915 559 L915 595"></path>
+          <circle cx="1090" cy="617" r="16" fill="#fff" stroke="#172033" stroke-width="4"></circle>
+          <circle cx="1090" cy="617" r="9" fill="#172033"></circle>
+          <path class="arrow" d="M1035 617 L1074 617"></path>
+          <path class="arrow" d="M730 617 L795 617"></path>
+        </svg>
+      </div>
+    </section>
+
+    <section class="panel" id="sequence">
+      <h2>5. Biểu đồ Sequence - Tính giá đề xuất</h2>
+      <p class="note">Dùng cho phần thiết kế luồng tương tác giữa người dùng, frontend, backend, MySQL và mô-đun AI.</p>
+      <p class="report-ref">Tương ứng trong báo cáo: AI.5 - Quy trình dự đoán giá thuê; AI.6 - Thiết kế cơ sở dữ liệu và API.</p>
+      <div class="diagram">
+        <svg viewBox="0 0 1200 660" aria-label="Biểu đồ sequence tính giá đề xuất">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"></path>
+            </marker>
+          </defs>
+          <rect class="box" x="55" y="35" width="150" height="44" rx="6"></rect>
+          <text class="small-title" x="130" y="62" text-anchor="middle">Người dùng</text>
+          <rect class="module" x="280" y="35" width="160" height="44" rx="6"></rect>
+          <text class="small-title" x="360" y="62" text-anchor="middle">Frontend</text>
+          <rect class="module" x="520" y="35" width="170" height="44" rx="6"></rect>
+          <text class="small-title" x="605" y="62" text-anchor="middle">Backend API</text>
+          <rect class="data" x="765" y="35" width="160" height="44" rx="6"></rect>
+          <text class="small-title" x="845" y="62" text-anchor="middle">MySQL</text>
+          <rect class="ai" x="1000" y="35" width="155" height="44" rx="6"></rect>
+          <text class="small-title" x="1078" y="62" text-anchor="middle">AI Model</text>
+
+          <line class="life" x1="130" y1="79" x2="130" y2="610"></line>
+          <line class="life" x1="360" y1="79" x2="360" y2="610"></line>
+          <line class="life" x1="605" y1="79" x2="605" y2="610"></line>
+          <line class="life" x1="845" y1="79" x2="845" y2="610"></line>
+          <line class="life" x1="1078" y1="79" x2="1078" y2="610"></line>
+
+          <path class="arrow" d="M130 125 L360 125"></path>
+          <text class="label" x="245" y="116" text-anchor="middle">Nhập form gợi ý giá</text>
+          <path class="arrow" d="M360 175 L605 175"></path>
+          <text class="label" x="482" y="166" text-anchor="middle">POST /api/price-suggestions</text>
+          <path class="arrow" d="M605 225 L845 225"></path>
+          <text class="label" x="725" y="216" text-anchor="middle">Lấy model active</text>
+          <path class="dash" d="M845 270 L605 270"></path>
+          <text class="label" x="725" y="262" text-anchor="middle">model + weights + metrics</text>
+          <path class="arrow" d="M605 320 L1078 320"></path>
+          <text class="label" x="842" y="311" text-anchor="middle">Chuẩn hóa vector và dự đoán</text>
+          <path class="dash" d="M1078 365 L605 365"></path>
+          <text class="label" x="842" y="357" text-anchor="middle">suggestedPrice, range, factors</text>
+          <path class="arrow" d="M605 415 L845 415"></path>
+          <text class="label" x="725" y="406" text-anchor="middle">Lưu price_suggestions</text>
+          <path class="dash" d="M845 460 L605 460"></path>
+          <text class="label" x="725" y="452" text-anchor="middle">OK</text>
+          <path class="dash" d="M605 510 L360 510"></path>
+          <text class="label" x="482" y="502" text-anchor="middle">JSON kết quả</text>
+          <path class="dash" d="M360 560 L130 560"></path>
+          <text class="label" x="245" y="552" text-anchor="middle">Hiển thị giá, độ tin cậy, yếu tố</text>
+
+          <rect class="box-soft" x="592" y="154" width="26" height="372" rx="5"></rect>
+          <rect class="box-soft" x="347" y="104" width="26" height="472" rx="5"></rect>
+          <rect class="data" x="832" y="205" width="26" height="278" rx="5"></rect>
+          <rect class="ai" x="1065" y="300" width="26" height="86" rx="5"></rect>
+        </svg>
+      </div>
+    </section>
+
+    <section class="panel" id="component">
+      <h2>6. Biểu đồ Component</h2>
+      <p class="note">Dùng cho phần kiến trúc phần mềm. Biểu đồ thể hiện frontend, backend Node.js, MySQL, mẫu in và mô-đun AI.</p>
+      <p class="report-ref">Tương ứng trong báo cáo: Chương 3 - Thiết kế hệ thống; Chương 4 - Sản phẩm phần mềm; AI.6 - Thiết kế cơ sở dữ liệu và API.</p>
+      <div class="diagram">
+        <svg viewBox="0 0 1200 620" aria-label="Biểu đồ component">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"></path>
+            </marker>
+          </defs>
+          <rect class="module" x="70" y="95" width="260" height="175" rx="8"></rect>
+          <rect class="box" x="90" y="118" width="38" height="26" rx="2"></rect>
+          <rect class="box" x="98" y="110" width="38" height="26" rx="2"></rect>
+          <text class="title" x="200" y="145" text-anchor="middle">rental_ai_frontend</text>
+          <text class="text" x="100" y="180">index.html</text>
+          <text class="text" x="100" y="205">app.js</text>
+          <text class="text" x="100" y="230">styles.css</text>
+          <text class="muted" x="100" y="252">Giao diện quản lý và gọi API</text>
+
+          <rect class="module" x="470" y="70" width="300" height="230" rx="8"></rect>
+          <rect class="box" x="490" y="95" width="38" height="26" rx="2"></rect>
+          <rect class="box" x="498" y="87" width="38" height="26" rx="2"></rect>
+          <text class="title" x="620" y="122" text-anchor="middle">rental_ai_backend</text>
+          <text class="text" x="500" y="160">server.js - HTTP API</text>
+          <text class="text" x="500" y="185">mysql-store.js - Data access</text>
+          <text class="text" x="500" y="210">Auth + phân quyền</text>
+          <text class="text" x="500" y="235">Invoice/Contract/Room APIs</text>
+          <text class="muted" x="500" y="270">Node.js + mysql2</text>
+
+          <rect class="ai" x="485" y="370" width="270" height="150" rx="8"></rect>
+          <text class="title" x="620" y="400" text-anchor="middle">AI Price Engine</text>
+          <text class="text" x="510" y="435">Ridge Linear Regression</text>
+          <text class="text" x="510" y="460">Feature vector + standardization</text>
+          <text class="text" x="510" y="485">MAE, RMSE, R2, confidence</text>
+
+          <rect class="data" x="890" y="95" width="240" height="175" rx="8"></rect>
+          <text class="title" x="1010" y="130" text-anchor="middle">MySQL orange_rental</text>
+          <text class="text" x="915" y="165">rooms, tenants, contracts</text>
+          <text class="text" x="915" y="190">invoices, payments</text>
+          <text class="text" x="915" y="215">ai_price_models</text>
+          <text class="text" x="915" y="240">ai_price_training_samples</text>
+
+          <rect class="warning" x="890" y="370" width="240" height="150" rx="8"></rect>
+          <text class="title" x="1010" y="400" text-anchor="middle">MAU_IN</text>
+          <text class="text" x="915" y="435">mau_hop_dong.html</text>
+          <text class="text" x="915" y="460">mau_hoa_don.html</text>
+          <text class="muted" x="915" y="488">Import và in tài liệu</text>
+
+          <path class="arrow" d="M330 180 L470 180"></path>
+          <text class="label" x="400" y="168" text-anchor="middle">REST API</text>
+          <path class="arrow" d="M770 180 L890 180"></path>
+          <text class="label" x="830" y="168" text-anchor="middle">SQL</text>
+          <path class="arrow" d="M620 300 L620 370"></path>
+          <text class="label" x="650" y="340">predict/train</text>
+          <path class="arrow" d="M755 445 L890 445"></path>
+          <text class="label" x="822" y="433" text-anchor="middle">mẫu in</text>
+          <path class="arrow" d="M1010 370 L1010 270"></path>
+          <text class="label" x="1034" y="326">dữ liệu in</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="panel" id="deployment">
+      <h2>7. Biểu đồ Deployment</h2>
+      <p class="note">Dùng cho phần triển khai demo. Hệ thống chạy local tại máy demo, frontend mở qua trình duyệt, backend chạy localhost:4000 và MySQL lưu dữ liệu.</p>
+      <p class="report-ref">Tương ứng trong báo cáo: 4.12 - Hướng dẫn triển khai cơ bản; phần hướng dẫn demo và cài đặt MySQL.</p>
+      <div class="diagram">
+        <svg viewBox="0 0 1200 560" aria-label="Biểu đồ deployment">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"></path>
+            </marker>
+          </defs>
+          <rect class="box-soft" x="80" y="80" width="280" height="350" rx="10"></rect>
+          <text class="title" x="220" y="115" text-anchor="middle">Máy người dùng</text>
+          <rect class="module" x="115" y="155" width="210" height="86" rx="8"></rect>
+          <text class="small-title" x="220" y="185" text-anchor="middle">Trình duyệt</text>
+          <text class="text" x="142" y="215">http://localhost:4000</text>
+          <rect class="module" x="115" y="290" width="210" height="86" rx="8"></rect>
+          <text class="small-title" x="220" y="320" text-anchor="middle">Frontend assets</text>
+          <text class="text" x="142" y="350">HTML, CSS, JavaScript</text>
+
+          <rect class="box-soft" x="470" y="80" width="280" height="350" rx="10"></rect>
+          <text class="title" x="610" y="115" text-anchor="middle">Node.js Server</text>
+          <rect class="module" x="505" y="155" width="210" height="86" rx="8"></rect>
+          <text class="small-title" x="610" y="185" text-anchor="middle">server.js</text>
+          <text class="text" x="532" y="215">API localhost:4000</text>
+          <rect class="ai" x="505" y="290" width="210" height="86" rx="8"></rect>
+          <text class="small-title" x="610" y="320" text-anchor="middle">AI Engine</text>
+          <text class="text" x="532" y="350">trainPriceModel()</text>
+
+          <rect class="box-soft" x="860" y="80" width="260" height="350" rx="10"></rect>
+          <text class="title" x="990" y="115" text-anchor="middle">MySQL Server</text>
+          <rect class="data" x="895" y="155" width="190" height="86" rx="8"></rect>
+          <text class="small-title" x="990" y="185" text-anchor="middle">orange_rental</text>
+          <text class="text" x="920" y="215">Schema + seed data</text>
+          <rect class="data" x="895" y="290" width="190" height="86" rx="8"></rect>
+          <text class="small-title" x="990" y="320" text-anchor="middle">AI tables</text>
+          <text class="text" x="920" y="350">models + samples</text>
+
+          <path class="arrow" d="M325 198 L505 198"></path>
+          <text class="label" x="415" y="185" text-anchor="middle">HTTP/JSON</text>
+          <path class="arrow" d="M715 198 L895 198"></path>
+          <text class="label" x="805" y="185" text-anchor="middle">mysql2/TCP 3306</text>
+          <path class="arrow" d="M610 290 L610 241"></path>
+          <text class="label" x="636" y="267">API gọi AI</text>
+          <path class="arrow" d="M715 333 L895 333"></path>
+          <text class="label" x="805" y="320" text-anchor="middle">đọc/ghi model</text>
+          <path class="arrow" d="M220 241 L220 290"></path>
+          <text class="label" x="245" y="270">tải giao diện</text>
+        </svg>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

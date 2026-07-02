@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#172033">
+    <meta name="description" content="ORANGE - Phần mềm quản lý phòng trọ, hóa đơn, hợp đồng và chatbot tư vấn dữ liệu.">
+    <title>ORANGE</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/orange-icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css?v=2.0.15">
+    <link rel="stylesheet" href="desktop-app.css?v=2.0.15">
+  </head>
+  <body>
+    <section class="login-screen active" data-login-screen>
+      <div class="login-card">
+        <div class="brand login-brand">
+          <span class="brand-mark" aria-hidden="true">PT</span>
+          <div>
+            <strong>orange</strong>
+            <small>Quản lý phòng trọ và gợi ý giá thuê</small>
+          </div>
+        </div>
+        <form class="login-form" data-login-form>
+          <div>
+            <p class="eyebrow">Đăng nhập hệ thống</p>
+            <h1>Chào mừng bạn trở lại</h1>
+          </div>
+          <label>Tên đăng nhập
+            <input name="username" type="text" value="orange_2.0.15">
+          </label>
+          <label>Mật khẩu
+            <input name="password" type="password" value="1">
+          </label>
+          <button class="primary-btn" type="submit">Đăng nhập</button>
+        </form>
+      </div>
+    </section>
+
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">PT</span>
+          <div>
+            <strong>orange</strong>
+            <small>Tiện ích quản lý phòng trọ</small>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Danh sách tiện ích">
+          <button class="nav-item active" data-view="rooms" data-required-permission="rooms:read" type="button"><span class="icon icon-room" aria-hidden="true"></span>Quản lý phòng</button>
+          <button class="nav-item" data-view="tenants" data-required-permission="tenants:write" type="button"><span class="icon icon-tenant" aria-hidden="true"></span>Quản lý người thuê</button>
+          <button class="nav-item" data-view="contractCreate" data-required-permission="contracts:write" type="button"><span class="icon icon-contract" aria-hidden="true"></span>Tạo hợp đồng</button>
+          <button class="nav-item" data-view="contractClose" data-required-permission="contracts:write,self:contracts" type="button"><span class="icon icon-contract" aria-hidden="true"></span>Gia hạn/kết thúc hợp đồng</button>
+          <button class="nav-item" data-view="invoiceCreate" data-required-permission="invoices:write" type="button"><span class="icon icon-invoice" aria-hidden="true"></span>Lập hóa đơn</button>
+          <button class="nav-item" data-view="payments" data-required-permission="payments:confirm,self:invoices,self:payment-history" type="button"><span class="icon icon-invoice" aria-hidden="true"></span>Ghi nhận thanh toán</button>
+          <button class="nav-item" data-view="revenueReport" data-required-permission="reports:read" type="button"><span class="icon icon-report" aria-hidden="true"></span>Báo cáo doanh thu</button>
+          <button class="nav-item" data-view="pricing" data-required-permission="pricing:approve,rag:chat" type="button"><span class="icon icon-ai" aria-hidden="true"></span>AI tư vấn & gợi ý giá</button>
+          <button class="nav-item" data-view="systemSettings" data-required-permission="system:manage" type="button"><span class="icon icon-account" aria-hidden="true"></span>Cài đặt hệ thống</button>
+          <button class="nav-item" data-view="myAccount" type="button"><span class="icon icon-account" aria-hidden="true"></span>Tài khoản của tôi</button>
+          <button class="nav-item logout-item" data-logout type="button"><span class="icon icon-logout" aria-hidden="true"></span>Đăng xuất</button>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Tiện ích hệ thống</p>
+            <h1 data-view-title>Quản lý phòng</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="install-app-btn" type="button" data-install-app hidden>Cài ORANGE trên laptop</button>
+            <label class="search-box">
+              <span class="icon icon-search" aria-hidden="true"></span>
+              <input id="globalSearch" type="search" placeholder="Tìm theo mã phòng, người thuê, hóa đơn">
+            </label>
+          </div>
+        </header>
+
+        <section class="view active" data-view-panel="rooms">
+          <div class="toolbar">
+            <select id="roomStatusFilter" aria-label="Lọc trạng thái phòng">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="free">Trống</option>
+              <option value="busy">Đang thuê</option>
+              <option value="repair">Bảo trì</option>
+            </select>
+            <button class="primary-btn" type="button" data-show-add-room>Thêm phòng</button>
+            <button type="button" data-refresh-rooms>Cập nhật phòng</button>
+            <button type="button" data-delete-selected-room>Xóa phòng</button>
+          </div>
+          <div class="table-shell">
+            <table>
+              <thead><tr><th>Mã phòng</th><th>Diện tích</th><th>Tiện nghi</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+              <tbody id="roomsTable"></tbody>
+            </table>
+          </div>
+          <section class="panel add-room-panel" data-room-editor-panel hidden>
+            <div class="panel-head">
+              <div>
+                <h2 data-room-editor-title>Thêm thông tin phòng</h2>
+                <p>Nhập hoặc tùy chỉnh thông tin phòng, dịch vụ, tác nhân và thời hạn hợp đồng.</p>
+              </div>
+            </div>
+            <form class="form-grid" id="roomEditorForm">
+              <label class="room-code-field">Mã phòng
+                <input name="code" type="text" value="P401">
+              </label>
+              <div class="amenity-picker">
+                <span class="field-label">Tiện nghi sử dụng</span>
+                <button class="amenity-toggle" type="button" data-amenity-toggle>Chọn tiện nghi</button>
+                <div class="amenity-options" data-amenity-options hidden>
+              <label><input type="checkbox" name="amenities" value="Điều hòa" checked> Điều hòa <input class="amenity-price-input" data-amenity-price type="text" value="150.000đ"></label>
+              <label><input type="checkbox" name="amenities" value="Nóng lạnh" checked> Nóng lạnh <input class="amenity-price-input" data-amenity-price type="text" value="100.000đ"></label>
+              <label><input type="checkbox" name="amenities" value="Nội thất cơ bản"> Nội thất cơ bản <input class="amenity-price-input" data-amenity-price type="text" value="200.000đ"></label>
+                  <div class="amenity-add-row">
+                    <input data-new-amenity-name type="text" placeholder="Tên tiện nghi mới">
+                    <input data-new-amenity-price type="text" placeholder="Giá tiền">
+                    <button type="button" data-add-amenity>Thêm tiện nghi</button>
+                  </div>
+                </div>
+                <div class="selected-amenities" data-selected-amenities></div>
+              </div>
+              <label>Diện tích phòng
+                <span class="unit-input"><input name="area" type="number" value="21" min="10"><b>m2</b></span>
+              </label>
+              <label>Giá tiền
+                <span class="unit-input"><input name="price" type="number" value="3000000" min="0"><b>đ/tháng</b></span>
+              </label>
+              <label>Giá dịch vụ điện
+                <span class="unit-input"><input name="electricPrice" type="number" value="3800" min="0"><b>đ/kWh</b></span>
+              </label>
+              <label>Giá dịch vụ nước
+                <span class="unit-input"><input name="waterPrice" type="number" value="18000" min="0"><b>đ/m3</b></span>
+              </label>
+              <label>Chủ trọ
+                <select name="owner">
+                  <option>Chủ nhà trọ</option>
+                  <option>Quản trị hệ thống</option>
+                </select>
+              </label>
+              <label>Nhân viên hệ thống
+                <select name="manager">
+                  <option>Trần Minh Anh</option>
+                  <option>Nhân viên vận hành</option>
+                </select>
+              </label>
+              <label>Người thuê
+                <input name="tenant" type="text" value="Chưa gán">
+              </label>
+              <label>Trạng thái phòng
+                <select name="status">
+                  <option value="empty">Trống</option>
+                  <option value="occupied">Đang thuê</option>
+                  <option value="maintenance">Bảo trì</option>
+                </select>
+              </label>
+              <label>Thời hạn hợp đồng
+                <select name="contractTerm">
+                  <option>3 tháng</option>
+                  <option>4 tháng</option>
+                  <option>5 tháng</option>
+                  <option>6 tháng</option>
+                  <option>7 tháng</option>
+                  <option>8 tháng</option>
+                  <option>9 tháng</option>
+                  <option>10 tháng</option>
+                  <option>11 tháng</option>
+                  <option selected>12 tháng</option>
+                </select>
+              </label>
+              <div class="button-row form-actions">
+                <button class="primary-btn" type="submit">Lưu thông tin phòng</button>
+                <button type="button" data-print-contract>In hợp đồng</button>
+              </div>
+            </form>
+          </section>
+        </section>
+
+        <section class="view" data-view-panel="tenants">
+          <div class="toolbar">
+            <select aria-label="Lọc người thuê"><option>Đang thuê</option><option>Đã rời đi</option></select>
+            <button class="primary-btn" type="button" data-add-tenant>Thêm người thuê</button>
+          </div>
+          <section class="panel tenant-form-panel" data-tenant-form-panel hidden>
+            <div class="panel-head">
+              <div>
+                <h2>Thêm người thuê</h2>
+                <p>Nhập thông tin người thuê và phòng đang gán nếu có.</p>
+              </div>
+            </div>
+            <form class="form-grid" id="tenantForm">
+              <label>Họ và tên<input name="fullName" type="text" placeholder="Nhập họ tên người thuê" required></label>
+              <label>Số điện thoại<input name="phone" type="tel" placeholder="0988000000"></label>
+              <label>Mã phòng<input name="roomCode" type="text" placeholder="Ví dụ: P101"></label>
+              <label>Liên hệ khẩn cấp<input name="emergencyContact" type="text" placeholder="Tên hoặc số điện thoại liên hệ"></label>
+              <div class="form-actions">
+                <button class="primary-btn" type="submit">Lưu người thuê</button>
+                <button type="button" data-cancel-tenant-form>Hủy</button>
+              </div>
+            </form>
+          </section>
+          <div class="card-grid" id="tenantCards"></div>
+        </section>
+
+        <section class="view" data-view-panel="contractCreate">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Tạo hợp đồng</h2>
+                <p>Tạo hợp đồng thuê phòng và thời hạn.</p>
+              </div>
+            </div>
+            <form class="form-grid" id="contractCreateForm">
+              <label>Phòng trống<select name="roomCode"><option>P102</option><option>P301</option></select></label>
+              <label>Người thuê<select name="tenantName"><option>Trần Minh Anh</option><option>Nguyễn Văn An</option></select></label>
+              <label>Ngày bắt đầu<input name="startDate" type="date" value="2026-06-10"></label>
+              <label>Ngày kết thúc<input name="endDate" type="date" value="2027-06-10"></label>
+              <label>Tiền cọc<input name="deposit" type="text" value="3.000.000đ"></label>
+              <button class="primary-btn" type="submit">Tạo hợp đồng</button>
+            </form>
+          </section>
+        </section>
+
+        <section class="view" data-view-panel="contractClose">
+          <div class="toolbar">
+            <button class="primary-btn" type="button" data-renew-active-contract>Gia hạn hợp đồng</button>
+            <button type="button" data-show-contract-history hidden>Lịch sử hợp đồng</button>
+            <label class="file-import-btn">Import mẫu hợp đồng<input id="contractTemplateInput" type="file" accept=".html,.txt" hidden></label>
+            <span class="template-status" id="contractTemplateStatus">Mẫu hợp đồng mặc định</span>
+          </div>
+          <div class="table-shell">
+            <table>
+              <thead><tr><th>Mã</th><th>Phòng</th><th>Người thuê</th><th>Thời hạn</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+              <tbody id="contractsTable"></tbody>
+            </table>
+          </div>
+          <section class="panel contract-detail-panel" data-contract-detail-panel hidden>
+            <div class="panel-head">
+              <div>
+                <h2>Thông tin hợp đồng</h2>
+                <p>Double click vào một hợp đồng để xem chi tiết.</p>
+              </div>
+            </div>
+            <dl class="detail-list" data-contract-detail></dl>
+          </section>
+          <section class="panel contract-history-panel" data-contract-history-panel hidden>
+            <div class="panel-head">
+              <div>
+                <h2>Lịch sử hợp đồng</h2>
+                <p>Danh sách hợp đồng đã hoàn thành.</p>
+              </div>
+            </div>
+            <div class="table-shell compact-table">
+              <table>
+                <thead><tr><th>Mã</th><th>Phòng</th><th>Người thuê</th><th>Thời hạn</th><th>Trạng thái</th></tr></thead>
+                <tbody id="contractHistoryTable"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" data-view-panel="invoiceCreate">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Lập hóa đơn</h2>
+                <p>Tạo hóa đơn tiền thuê, điện nước, dịch vụ và khoản phát sinh.</p>
+              </div>
+            </div>
+            <form class="form-grid" id="invoiceCreateForm">
+              <label>Kỳ hóa đơn<input name="period" type="month" value="2026-06"></label>
+              <label>Hợp đồng
+                <select name="contract">
+                  <option value="CT-2601|P101|2500000">CT-2601 · P101</option>
+                  <option value="CT-2508|P201|2000000">CT-2508 · P201</option>
+                </select>
+              </label>
+              <label>Chỉ số điện<input name="electric" type="number" value="128"></label>
+              <label>Chỉ số nước<input name="water" type="number" value="24"></label>
+              <label>Dịch vụ<input name="service" type="text" value="150.000đ"></label>
+              <button class="primary-btn" type="submit">Lập hóa đơn</button>
+            </form>
+          </section>
+          <section class="panel invoice-created-panel">
+            <div class="panel-head">
+              <div>
+                <h2>Lịch sử hóa đơn</h2>
+                <p>Hóa đơn mới sẽ xuất hiện tại đây sau khi lập và cập nhật ngày thanh toán khi xác nhận.</p>
+              </div>
+              <div class="panel-actions">
+                <label class="file-import-btn">Import mẫu hóa đơn<input id="invoiceTemplateInput" type="file" accept=".html,.txt" hidden></label>
+                <span class="template-status" id="invoiceTemplateStatus">Mẫu hóa đơn mặc định</span>
+              </div>
+            </div>
+            <div class="table-shell">
+              <table>
+                <thead><tr><th>Mã</th><th>Phòng</th><th>Kỳ</th><th>Tổng phải thu</th><th>Ngày thanh toán</th><th>Trạng thái</th><th></th></tr></thead>
+                <tbody id="createdInvoicesTable"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" data-view-panel="payments">
+          <div class="table-shell">
+            <table>
+              <thead><tr><th>Mã hóa đơn</th><th>Phòng</th><th>Kỳ hóa đơn</th><th>Tổng phải thu</th><th>Trạng thái</th><th>Ngày thanh toán</th><th>Thao tác</th></tr></thead>
+              <tbody id="invoicesTable"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="view" data-view-panel="revenueReport">
+          <div class="metric-grid">
+            <article class="metric-card accent-blue"><span>Doanh thu tháng</span><strong>14.400.000đ</strong><small>Tiền thuê, dịch vụ và phụ phí</small></article>
+            <article class="metric-card accent-green"><span>Tỷ lệ lấp đầy</span><strong>60%</strong><small>3/5 phòng đang khai thác</small></article>
+            <article class="metric-card accent-red"><span>Công nợ</span><strong>1.250.000đ</strong><small>2 hóa đơn cần xử lý</small></article>
+            <article class="metric-card accent-amber"><span>Phòng trống</span><strong>2</strong><small>P102 và P301</small></article>
+          </div>
+          <section class="panel chart-panel">
+            <div class="panel-head">
+                <div><h2>Xem báo cáo doanh thu</h2><p>Tổng hợp doanh thu, công nợ, tỷ lệ lấp đầy theo thời gian.</p></div>
+              <button type="button" data-export-report>Xuất dữ liệu</button>
+            </div>
+            <div class="bar-chart" aria-label="Biểu đồ doanh thu">
+              <div style="--bar: 52%"><span>01</span><b>9,8tr</b></div>
+              <div style="--bar: 61%"><span>02</span><b>11,2tr</b></div>
+              <div style="--bar: 73%"><span>03</span><b>12,6tr</b></div>
+              <div style="--bar: 68%"><span>04</span><b>12,1tr</b></div>
+              <div style="--bar: 80%"><span>05</span><b>13,4tr</b></div>
+              <div style="--bar: 88%"><span>06</span><b>14,4tr</b></div>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" data-view-panel="pricing">
+          <div class="ai-grid">
+            <section class="panel rag-chat-panel ai-rag-panel ai-chat-workspace">
+              <div class="panel-head">
+                <div>
+                  <h2>Chatbot tư vấn dữ liệu phòng trọ</h2>
+                  <p>Trao đổi trực tiếp với chatbot RAG để tìm phòng phù hợp, so sánh lựa chọn và giải thích giá đề xuất.</p>
+                </div>
+                <span class="ai-badge">RAG · Word2Vec</span>
+              </div>
+              <div class="chat-window rag-chat-window" id="ragChatWindow">
+                <div class="chat-message bot">
+                  <span class="chat-avatar" aria-hidden="true"><img src="icons/chatbot-avatar.png" alt=""></span>
+                  <div class="chat-bubble">Bạn có thể hỏi: “Tư vấn phòng trống dưới 3 triệu có điều hòa”, “So sánh P102 và P301”, “Chatbot dùng nguồn dữ liệu nào?”, “Dữ liệu Google về giá thị trường”, hoặc “AI gợi ý giá thuê dựa vào gì?”.</div>
+                </div>
+              </div>
+              <form class="chat-form rag-chat-form" id="ragChatForm">
+                <input name="question" type="text" placeholder="Nhập câu hỏi về dữ liệu phòng trọ">
+                <button class="primary-btn" type="submit">Gửi</button>
+              </form>
+            </section>
+            <aside class="ai-tool-column">
+              <section class="price-card">
+                <small>Giá đề xuất</small>
+                <strong id="suggestedPrice">3.250.000đ</strong>
+                <p id="priceRange">Khoảng giá 3.050.000đ - 3.450.000đ · Độ tin cậy 86%</p>
+                <p id="aiPredictionSource">Nguồn dự đoán: đang kiểm tra</p>
+                <div class="factor-list" id="factorList"></div>
+                <div class="button-row"><button class="primary-btn" type="button" data-accept-price>Chấp nhận</button><button type="button" data-adjust-price>Điều chỉnh</button></div>
+              </section>
+              <section class="panel account-list-panel ai-pricing-panel">
+                <div class="panel-head">
+                  <div><h2>Thông tin gợi ý giá</h2><p>Nhập đặc điểm phòng để cập nhật mức giá đề xuất.</p></div>
+                  <button class="secondary-btn" type="button" data-train-price-model>Huấn luyện AI</button>
+                </div>
+                <form class="form-grid ai-price-form" id="pricingForm">
+                  <label>Diện tích<input name="area" type="number" value="22" min="10" max="40"></label>
+                  <label>Tầng<input name="floor" type="number" value="2" min="1" max="8"></label>
+                  <label>Số người tối đa<input name="maxOccupants" type="number" value="2" min="1" max="5"></label>
+                  <label>Khu vực thị trường<select name="marketArea"><option value="hanoi_student" selected>Hà Nội - khu sinh viên</option><option value="hanoi_central">Hà Nội - trung tâm</option><option value="hanoi_suburban">Hà Nội - ngoại thành</option><option value="hcm_central">TP.HCM - trung tâm</option><option value="hcm_outer">TP.HCM - ngoại vi</option></select></label>
+                  <label>Mức nội thất<select name="furnitureLevel"><option value="basic">Cơ bản</option><option value="full" selected>Đầy đủ</option><option value="premium">Cao cấp</option></select></label>
+                  <label class="check-field"><input name="air" type="checkbox" checked> Điều hòa</label>
+                  <label class="check-field"><input name="balcony" type="checkbox" checked> Ban công</label>
+                  <label class="check-field"><input name="heater" type="checkbox" checked> Nóng lạnh</label>
+                  <button class="primary-btn" type="submit">Tính giá đề xuất</button>
+                </form>
+                <p class="form-status" id="aiModelStatus">Đang kiểm tra model AI...</p>
+              </section>
+              <section class="panel rag-source-panel ai-rag-source-panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>Nguồn truy xuất</h2>
+                    <p id="ragRetrievalStatus">Chưa có truy vấn.</p>
+                  </div>
+                </div>
+                <div class="quick-question-list">
+                  <button type="button" data-rag-question="Tư vấn phòng trống dưới 3 triệu có điều hòa">Tư vấn phòng</button>
+                  <button type="button" data-rag-question="So sánh P102 và P301">So sánh phòng</button>
+                  <button type="button" data-rag-question="Phòng nào đang trống?">Phòng trống</button>
+                  <button type="button" data-rag-question="Thông tin phòng P101">Phòng P101</button>
+                  <button type="button" data-rag-question="Chatbot dùng những nguồn dữ liệu nào?">Nguồn dữ liệu</button>
+                  <button type="button" data-rag-question="Chatbot có lấy thêm dữ liệu từ Google không?">Nguồn Google</button>
+                  <button type="button" data-rag-question="Hóa đơn nào chưa thanh toán?">Hóa đơn</button>
+                  <button type="button" data-rag-question="AI gợi ý giá thuê dựa vào dữ liệu nào?">AI giá thuê</button>
+                </div>
+                <div class="rag-source-list" id="ragSourceList">
+                  <div class="rag-source-empty">Nguồn RAG sẽ hiện ở đây sau khi hỏi chatbot.</div>
+                </div>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" data-view-panel="systemSettings">
+          <div class="settings-grid">
+            <section class="panel account-list-panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Cài đặt hệ thống</h2>
+                  <p>Quản lý tài khoản người dùng trong hệ thống.</p>
+                </div>
+                <button class="primary-btn" type="button" data-show-account-form>Tạo tài khoản</button>
+              </div>
+              <form class="form-grid account-form" id="accountForm" hidden>
+                <label>Họ và tên<input name="fullName" type="text" placeholder="Nhập họ và tên"></label>
+                <label>Số căn cước công dân<input name="citizenId" type="text" inputmode="numeric" placeholder="Nhập số căn cước"></label>
+                <label>Số điện thoại<input name="phone" type="text" inputmode="tel" placeholder="Nhập số điện thoại"></label>
+                <label>Tên đăng nhập<input name="username" type="text" placeholder="Nhập tên đăng nhập"></label>
+                <label>Mật khẩu ban đầu<input name="password" type="password" value="1" placeholder="Nhập mật khẩu ban đầu"></label>
+                <label>Chức vụ
+                  <select name="role">
+                    <option>Nhân viên quản trị</option>
+                    <option>Chủ trọ</option>
+                    <option>Người thuê</option>
+                  </select>
+                </label>
+                <button class="primary-btn" type="submit">Lưu tài khoản</button>
+              </form>
+              <p class="form-status" data-account-create-status></p>
+              <div class="table-shell compact-table account-scroll">
+                <table>
+                  <thead><tr><th>ID người dùng</th><th>Tên tài khoản</th><th>Số điện thoại</th><th>Tên đăng nhập</th><th></th></tr></thead>
+                  <tbody id="accountsTable"></tbody>
+                </table>
+              </div>
+              <section class="account-permission-panel" data-account-permission-panel hidden>
+                <div class="panel-head">
+                  <div>
+                    <h2>Chỉnh sửa tài khoản</h2>
+                    <p>Nhân viên quản trị có thể sửa họ tên, căn cước, số điện thoại, tên đăng nhập và chức vụ.</p>
+                  </div>
+                </div>
+                <form class="form-grid account-edit-form" id="accountEditForm">
+                  <label>Họ và tên<input name="fullName" type="text" required></label>
+                  <label>Số căn cước công dân<input name="citizenId" type="text" inputmode="numeric"></label>
+                  <label>Số điện thoại<input name="phone" type="text" inputmode="tel"></label>
+                  <label>Tên đăng nhập<input name="username" type="text" required></label>
+                  <label>Chức vụ
+                    <select name="role">
+                      <option>Nhân viên quản trị</option>
+                      <option>Chủ trọ</option>
+                      <option>Người thuê</option>
+                    </select>
+                  </label>
+                  <button class="primary-btn" type="submit">Lưu thông tin tài khoản</button>
+                </form>
+                <p class="form-status" data-account-edit-status></p>
+                <div class="panel-head">
+                  <div>
+                    <h2>Phân chức năng</h2>
+                    <p data-account-permission-summary>Chọn một tài khoản trong danh sách để cấu hình module được phép sử dụng.</p>
+                  </div>
+                  <button class="primary-btn" type="button" data-save-permissions>Lưu phân chức năng</button>
+                </div>
+                <p class="form-status" data-permission-save-status></p>
+                <div class="permission-options">
+                  <label><input type="checkbox" name="functionPermissions" value="rooms:read"> Quản lý phòng</label>
+                  <label><input type="checkbox" name="functionPermissions" value="tenants:write"> Quản lý người thuê</label>
+                  <label><input type="checkbox" name="functionPermissions" value="contracts:write"> Tạo, gia hạn và kết thúc hợp đồng</label>
+                  <label><input type="checkbox" name="functionPermissions" value="self:contracts"> Xem hợp đồng của bản thân</label>
+                  <label><input type="checkbox" name="functionPermissions" value="invoices:write"> Lập hóa đơn</label>
+                  <label><input type="checkbox" name="functionPermissions" value="payments:confirm"> Ghi nhận thanh toán</label>
+                  <label><input type="checkbox" name="functionPermissions" value="self:invoices"> Xem hóa đơn của bản thân</label>
+                  <label><input type="checkbox" name="functionPermissions" value="self:payment-history"> Xem lịch sử thanh toán của bản thân</label>
+                  <label><input type="checkbox" name="functionPermissions" value="reports:read"> Báo cáo doanh thu</label>
+                  <label><input type="checkbox" name="functionPermissions" value="pricing:approve"> Gợi ý giá thuê AI</label>
+                  <label><input type="checkbox" name="functionPermissions" value="rag:chat"> Chatbot tư vấn dữ liệu</label>
+                  <label><input type="checkbox" name="functionPermissions" value="system:manage"> Cài đặt hệ thống</label>
+                </div>
+              </section>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" data-view-panel="myAccount">
+          <section class="panel my-account-panel">
+            <div class="panel-head">
+              <div>
+                <h2>Tài khoản của tôi</h2>
+                <p data-current-account-summary>Xem thông tin và tự đổi mật khẩu đăng nhập.</p>
+              </div>
+            </div>
+            <form class="form-grid password-form" id="passwordForm">
+              <label>Mật khẩu hiện tại<input name="currentPassword" type="password" autocomplete="current-password" required></label>
+              <label>Mật khẩu mới<input name="newPassword" type="password" autocomplete="new-password" required></label>
+              <label>Nhập lại mật khẩu mới<input name="confirmPassword" type="password" autocomplete="new-password" required></label>
+              <button class="primary-btn" type="submit">Lưu mật khẩu mới</button>
+            </form>
+            <p class="form-status" data-password-status></p>
+          </section>
+        </section>
+
+      </main>
+    </div>
+
+    <script src="app.js?v=2.0.15"></script>
+  </body>
+</html>

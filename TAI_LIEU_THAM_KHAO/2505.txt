@@ -1,0 +1,36 @@
+
+01/06
+bvDucGiang_pkYV_Done_Nâng cấp phần mềm cho máy xml
+bvCDCBACGIANG_Done_ hướng dẫn sửa thông tin bệnh nhân sau khi đón tiếp
+bvCDCBACGIANG_Done_ sửa thông tin xuất danh sách thủ thuật phẫu thuật
+02/06
+bvTanKy_Done_hướng dẫn xem tổng hợp y lệnh của cả khoa theo thời gian
+bvAnhSon_Done_ sửa trạng thái phiếu chuẩn đoán hình ảnh
+bvNA2_Done_ hướng dẫn sửa thông tin ngày vào ra viện
+bvDucGiang_pkYenHoa_Done_ hướng dẫn xuất báo cáo biểu 01 02
+bvTamThan_Done_ xử lý không kí được chữ kí số
+03/06
+bvTanKy_Done_Xử lý lỗi không có mã bác sĩ đọc kết quả
+bvPHCNHG_Done_Hướng dẫn đổi bác sĩ điều trị
+pkDaiDuong_Done_Hỗ trợ xử trí bệnh nhân 
+bvCDCBACGIANG_Done_ sửa thông tin phiếu nghỉ ốm
+04/04
+bvPHCNHG_Done_ hủy phiếu dịch vụ pttt
+bvNA2_Done_hỗ trợ lỗi chữ kí số
+bvCDCBACGIANG_Done_ sửa thông tin bệnh án ngoại trú
+bvTamThan_Done_ sửa sổ hội chẩn
+bvDucGiang_PL1_Done_ xuất sổ xét nghiệm cho trạm
+05/06
+pkDaiDuong_Done_hướng dẫn xuất sổ chẩn đoán hình ảnh
+bvPHCNHG_Done_ xử lý lỗi sai ngày hẹn khám bệnh
+bvTanKy_Done_Update các icd theo thông tư 02/2026/TT-BYT
+bvTamThan_Done_hỗ trợ kí phiếu điều chị
+bvTamThan_Done_trao đổi về kết quả cls chưa xem được trên mobile
+bvTanKy_Done_trao đổi về việc bắt buộc tích trường pt_tinhthan 
+bvPHCNHG_Done_ hỗ trợ đẩy bệnh nhân ra viện
+pkDaiDuong_Done_ thêm thiết bị y tế cho khoa
+09/06
+10/06
+bvDucGiang_YenHoa_Done_xử lý không kí được giấy chuyển tuyến
+bvDucGiang_YenHoa_Done_sửa thông tin giấy chuyển tuyến
+bvPHCNHG_Done_ sửa thời gian thực hiện dịch vụ pttt

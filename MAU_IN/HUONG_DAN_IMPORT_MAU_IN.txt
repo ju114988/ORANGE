@@ -1,0 +1,50 @@
+HUONG DAN IMPORT MAU IN ORANGE
+
+Thu muc mau:
+D:\ORANGE\MAU_IN
+
+File mau co san:
+- mau_hop_dong.html
+- mau_hoa_don.html
+
+Cach dung:
+1. Mo web http://localhost:4000/
+2. Vao module Gia han/ket thuc hop dong
+3. Bam Import mau hop dong, chon file mau_hop_dong.html
+4. Bam In hop dong o dong hop dong can in
+5. Vao module Lap hoa don
+6. Bam Import mau hoa don, chon file mau_hoa_don.html
+7. Sau khi hoa don da xac nhan thanh toan, bam In hoa don
+
+Cac bien co the dung trong mau hop dong:
+{{PRINT_DATE}}
+{{CONTRACT_CODE}}
+{{ROOM_CODE}}
+{{ROOM_AREA}}
+{{ROOM_AMENITIES}}
+{{TENANT_NAME}}
+{{TENANT_PHONE}}
+{{OWNER_NAME}}
+{{MANAGER_NAME}}
+{{TERM}}
+{{START_DATE}}
+{{END_DATE}}
+{{RENT_PRICE}}
+{{DEPOSIT}}
+{{ELECTRIC_PRICE}}
+{{WATER_PRICE}}
+{{STATUS}}
+
+Cac bien co the dung trong mau hoa don:
+{{PRINT_DATE}}
+{{INVOICE_CODE}}
+{{CONTRACT_CODE}}
+{{ROOM_CODE}}
+{{TENANT_NAME}}
+{{PERIOD}}
+{{RENT_AMOUNT}}
+{{UTILITY_AMOUNT}}
+{{TOTAL_AMOUNT}}
+{{PAYMENT_DATE}}
+{{STATUS}}
+{{MANAGER_NAME}}
